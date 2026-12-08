@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stylish Font & Bio Generator for Instagram, TikTok & Gaming</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2e1065 0%, #831843 50%, #db2777 100%);
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            background: rgba(17, 12, 34, 0.92);
+            border: 1px solid rgba(244, 114, 182, 0.4);
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            margin-top: 15px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 6px;
+            color: #f472b6;
+        }
+        p.subtitle {
+            text-align: center;
+            color: #e2e8f0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .ad-space {
+            width: 100%;
+            min-height: 60px;
+            margin: 12px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #db2777;
+            background-color: #1e1b4b;
+            color: #ffffff;
+            font-size: 16px;
+            box-sizing: border-box;
+            outline: none;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        input::placeholder {
+            color: #94a3b8;
+        }
+        .font-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .font-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.07);
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .font-text {
+            font-size: 17px;
+            color: #ffffff;
+            word-break: break-all;
+            padding-right: 10px;
+        }
+        .copy-btn {
+            background: linear-gradient(90deg, #ec4899, #8b5cf6);
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.15s;
+        }
+        .copy-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Stylish Font & Bio Generator</h1>
+        <p class="subtitle">Type your name or bio below and copy cool fonts for Instagram, TikTok & Games</p>
+
+        <!-- حطي كود إعلان Adsterra هنا الفوق -->
+        <div class="ad-space">
+            
+        </div>
+
+        <input type="text" id="userInput" placeholder="Type your name here (e.g. Aya Gaming)..." oninput="generateFonts()">
+
+        <div class="font-list" id="fontList"></div>
+
+        <!-- حطي كود إعلان Adsterra هنا لتحت -->
+        <div class="ad-space">
+            
+        </div>
+    </div>
+
+    <script>
+        const normal = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        const styles = [
+            { name: "Bold Serif", map: "𝐚𝐛𝐜𝐝𝐞𝐟𝐠𝐡𝐢𝐣𝐤𝐥𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐭𝐮𝐯𝐰𝐱𝐲𝐳𝐀𝐁𝐂𝐃𝐄𝐅𝐆𝐇𝐈𝐉𝐊𝐋𝐌𝐍𝐎𝐏𝐐𝐑𝐒𝐓𝐔𝐕𝐖𝐗𝐘𝐙𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗" },
+            { name: "Italic Script", map: "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩0123456789" },
+            { name: "Gothic / Gamer", map: "𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ0123456789" },
+            { name: "Double Struck", map: "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡" },
+            { name: "Bubbles", map: "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ⓪①②③④⑤⑥⑦⑧⑨" },
+            { name: "Small Caps", map: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789" },
+            { name: "Aesthetic Sparkles", prefix: "✨ ", suffix: " ✨" },
+            { name: "Pro Gamer Tag", prefix: "꧁༒☬ ", suffix: " ☬༒꧂" },
+            { name: "Crown Style", prefix: "👑 ", suffix: " 👑" },
+            { name: "Cyber Brackets", prefix: "【 ", suffix: " 】" }
+        ];
+
+        function convertText(text, map) {
+            if (!map) return text;
+            const mapArr = Array.from(map);
+            return Array.from(text).map(char => {
+                const idx = normal.indexOf(char);
+                return idx !== -1 && mapArr[idx] ? mapArr[idx] : char;
+            }).join('');
+        }
+
+        function generateFonts() {
+            const raw = document.getElementById('userInput').value || "Pro Gamer";
+            const list = document.getElementById('fontList');
+            list.innerHTML = "";
+
+            styles.forEach((style, index) => {
+                let converted = style.map ? convertText(raw, style.map) : (style.prefix + raw + style.suffix);
+                const div = document.createElement('div');
+                div.className = 'font-item';
+                div.innerHTML = `
+                    <span class="font-text" id="txt-${index}">${converted}</span>
+                    <button class="copy-btn" onclick="copyFont('txt-${index}', this)">Copy</button>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function copyFont(id, btn) {
+            const text = document.getElementById(id).innerText;
+            navigator.clipboard.writeText(text);
+            btn.innerText = "Copied! ✓";
+            btn.style.background = "#10b981";
+            setTimeout(() => {
+                btn.innerText = "Copy";
+                btn.style.background = "linear-gradient(90deg, #ec4899, #8b5cf6)";
+            }, 1500);
+        }
+
+        window.onload = generateFonts;
+    </script>
+
+</body>
+</html>
